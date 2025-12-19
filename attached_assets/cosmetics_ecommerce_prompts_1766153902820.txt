@@ -1,0 +1,893 @@
+# Complete Cosmetics E-commerce Platform Builder Prompts
+
+## PROMPT A: Zero-Code Solution (No-Code/Low-Code Platform)
+
+```
+Create a complete cosmetics e-commerce platform similar to Amazon using a no-code platform (Shopify/WooCommerce/Medusa) with the following comprehensive specifications:
+
+### PLATFORM SETUP
+- Multi-vendor marketplace architecture supporting unlimited cosmetic brands
+- WordPress + WooCommerce OR Shopify setup with Dokan/WCFM multi-vendor plugin
+- Responsive design framework (mobile-first approach)
+- Native mobile app integration using FlutterFlow, Adalo, or Bravo Studio
+- Progressive Web App (PWA) capabilities for app-like mobile experience
+
+### CORE SYSTEMS & FEATURES
+
+#### 1. USER MANAGEMENT SYSTEM
+- Customer registration/login (email, phone, social media)
+- Vendor/brand registration and dashboard
+- Admin super-dashboard
+- User profiles with order history, wishlists, saved addresses
+- Customer reviews and ratings system
+- Loyalty points and rewards program
+
+#### 2. PRODUCT CATALOG SYSTEM
+- Multi-category navigation (Skincare, Makeup, Haircare, Fragrance, etc.)
+- Advanced filtering (brand, price, rating, skin type, ingredients, concerns)
+- Product variants (shades, sizes, bundles)
+- High-quality image galleries with zoom
+- Video product demonstrations
+- Ingredient lists and benefits
+- How-to-use instructions
+- Related products and recommendations
+- "Frequently bought together" section
+
+#### 3. BRAND/VENDOR SYSTEM
+- Individual brand storefronts
+- Brand profiles with stories and values
+- Vendor dashboard for inventory, orders, analytics
+- Commission management system
+- Vendor verification badges
+- Brand-specific promotions
+
+#### 4. SHOPPING EXPERIENCE
+- Smart search with autocomplete and suggestions
+- Virtual try-on integration (AR features via plugins)
+- Skin tone/type quiz for recommendations
+- Wishlist and save-for-later functionality
+- Compare products feature
+- Beauty advisor chatbot
+- Live chat support
+
+#### 5. CART & CHECKOUT SYSTEM
+- Persistent shopping cart
+- Guest checkout option
+- Multiple shipping addresses
+- Gift wrapping and messaging options
+- Coupon and promo code system
+- Shipping calculator
+- Tax calculation by region
+- Multiple payment gateways (Stripe, PayPal, Razorpay, etc.)
+- Buy Now Pay Later options (Klarna, Afterpay)
+- Wallet integration
+
+#### 6. ORDER MANAGEMENT
+- Order tracking with real-time updates
+- Email/SMS notifications at each stage
+- Easy returns and refund system
+- Exchange management
+- Order history with reorder option
+- Invoice generation
+- Delivery partner integration
+
+#### 7. MOBILE APP FEATURES (Native UI)
+- Bottom navigation bar (Home, Categories, Cart, Account)
+- Swipeable product cards
+- Pull-to-refresh functionality
+- Native push notifications
+- Biometric login (fingerprint/face ID)
+- Camera integration for AR try-on
+- Barcode scanner for product lookup
+- Native share functionality
+- Offline mode for browsing saved items
+
+#### 8. CONTENT MANAGEMENT
+- Homepage with promotional banners
+- Blog for beauty tips and tutorials
+- Brand spotlight sections
+- Seasonal collections
+- New arrivals showcase
+- Best sellers section
+- Deal of the day
+- Flash sales timer
+
+#### 9. MARKETING & SEO
+- SEO-optimized product pages
+- Email marketing integration (Mailchimp, Klaviyo)
+- Abandoned cart recovery
+- Product recommendations engine
+- Referral program
+- Influencer collaboration system
+- Social media integration
+- Google Shopping feed
+
+#### 10. ANALYTICS & REPORTING
+- Sales dashboard
+- Customer behavior analytics
+- Inventory reports
+- Vendor performance metrics
+- Popular products tracking
+- Revenue reports by brand/category
+
+#### 11. ADMIN PANEL FEATURES
+- Complete platform control
+- User management (customers, vendors, staff)
+- Product approval workflow
+- Commission settings
+- Shipping method management
+- Tax rule configuration
+- Payment gateway setup
+- Theme customization
+- Plugin/extension management
+- Backup and security settings
+
+### TECHNICAL SPECIFICATIONS
+
+#### Responsive Design Breakpoints:
+- Desktop: 1920px, 1440px, 1024px
+- Tablet: 768px
+- Mobile: 375px, 414px (iPhone), 360px (Android)
+
+#### Mobile App Platform:
+- FlutterFlow connected to WordPress/Shopify backend via REST API
+- Native iOS and Android builds
+- App Store and Google Play ready
+
+#### Performance Requirements:
+- Page load time < 3 seconds
+- Image optimization (WebP format)
+- Lazy loading implementation
+- CDN integration (Cloudflare)
+- Caching system (Redis/Varnish)
+
+#### Security:
+- SSL certificate
+- GDPR compliance tools
+- PCI DSS compliant payment processing
+- Two-factor authentication
+- Regular automated backups
+- Fraud detection system
+
+### PLUGINS/EXTENSIONS NEEDED (WooCommerce Example):
+
+1. **Dokan Multivendor** or **WCFM Marketplace** - Multi-vendor functionality
+2. **Elementor Pro** or **Divi** - Page builder for design
+3. **WooCommerce Product Add-ons** - Product customization
+4. **YITH WooCommerce Wishlist** - Wishlist feature
+5. **WooCommerce Subscriptions** - Subscription products
+6. **Advanced Custom Fields (ACF)** - Custom product fields
+7. **Wordfence Security** - Security
+8. **WP Rocket** - Caching and performance
+9. **Smush** - Image optimization
+10. **WPML** or **Polylang** - Multi-language support
+11. **WooCommerce Bookings** - Beauty consultation bookings
+12. **Variation Swatches** - Color/shade swatches
+13. **Live Chat** plugin - Customer support
+14. **Mailchimp for WooCommerce** - Email marketing
+15. **Google Analytics** integration
+16. **Facebook Pixel** integration
+
+### MOBILE APP (NO-CODE BUILDER SETUP):
+
+Using FlutterFlow or similar:
+- Connect to WooCommerce/Shopify via REST API
+- Design native mobile UI screens:
+  * Splash screen with brand logo
+  * Onboarding slides
+  * Login/Register screens
+  * Home feed with categories
+  * Product listing with filters
+  * Product detail with gallery
+  * Shopping cart
+  * Checkout flow
+  * Order tracking
+  * Profile and settings
+  * Notifications center
+  * Wishlist
+  * Search interface
+
+### DESIGN SPECIFICATIONS:
+- Modern, clean cosmetics-focused design
+- Pastel or elegant color schemes
+- High-quality product photography guidelines
+- Consistent typography
+- Micro-interactions and animations
+- Skeleton loading screens
+- Empty state designs
+
+### LAUNCH CHECKLIST:
+1. Domain and hosting setup
+2. CMS installation and configuration
+3. Theme installation and customization
+4. Plugin installation and activation
+5. Payment gateway integration and testing
+6. Shipping method configuration
+7. Sample products upload
+8. Mobile app build and testing
+9. SEO setup (meta tags, sitemaps)
+10. Analytics integration
+11. Email templates customization
+12. Legal pages (Privacy, Terms, Returns)
+13. Soft launch testing
+14. Bug fixes and optimization
+15. Official launch
+
+Generate the complete setup guide with step-by-step instructions for implementing all these features using no-code tools.
+```
+
+---
+
+## PROMPT B: Full Custom Development (With Coding)
+
+```
+Develop a complete, production-ready cosmetics e-commerce platform similar to Amazon with full source code. Build a scalable, multi-vendor marketplace with native mobile applications and comprehensive admin system.
+
+### TECHNOLOGY STACK
+
+#### Backend:
+- **Framework**: Node.js with Express.js OR Laravel (PHP) OR Django (Python)
+- **Database**: PostgreSQL (primary) + Redis (caching) + Elasticsearch (search)
+- **API**: RESTful API + GraphQL for mobile apps
+- **Authentication**: JWT + OAuth 2.0 + Social login (Google, Facebook, Apple)
+- **File Storage**: AWS S3 or Cloudinary for images/videos
+- **Payment**: Stripe, PayPal, Razorpay integration
+- **Email**: SendGrid or AWS SES
+- **SMS**: Twilio or SNS
+
+#### Frontend (Web):
+- **Framework**: Next.js 14 (React) with TypeScript
+- **State Management**: Redux Toolkit or Zustand
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **Forms**: React Hook Form + Zod validation
+- **API Client**: TanStack Query (React Query)
+- **Image Optimization**: Next.js Image component
+
+#### Mobile Apps:
+- **Framework**: React Native (Expo) or Flutter
+- **Navigation**: React Navigation or Flutter Navigator
+- **State**: Redux/Provider
+- **API**: Axios with interceptors
+- **Push Notifications**: Firebase Cloud Messaging
+- **Analytics**: Firebase Analytics + Mixpanel
+
+#### Admin Dashboard:
+- **Framework**: React Admin or Next.js custom build
+- **Charts**: Recharts or Chart.js
+- **Tables**: TanStack Table (React Table)
+
+#### DevOps & Infrastructure:
+- **Hosting**: AWS (EC2, ECS, or Lambda) or Google Cloud
+- **CDN**: CloudFront or Cloudflare
+- **CI/CD**: GitHub Actions or GitLab CI
+- **Monitoring**: Sentry, New Relic, or DataDog
+- **Load Balancer**: Nginx or AWS ALB
+- **Containerization**: Docker + Kubernetes (optional)
+
+### DATABASE SCHEMA
+
+```sql
+-- Users & Authentication
+CREATE TABLE users (
+    id UUID PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(20) UNIQUE,
+    password_hash VARCHAR(255),
+    role ENUM('customer', 'vendor', 'admin'),
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    profile_image TEXT,
+    email_verified BOOLEAN DEFAULT FALSE,
+    phone_verified BOOLEAN DEFAULT FALSE,
+    status ENUM('active', 'suspended', 'deleted'),
+    loyalty_points INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Vendors/Brands
+CREATE TABLE vendors (
+    id UUID PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    brand_name VARCHAR(255) UNIQUE NOT NULL,
+    slug VARCHAR(255) UNIQUE,
+    description TEXT,
+    logo TEXT,
+    banner_image TEXT,
+    commission_rate DECIMAL(5,2) DEFAULT 15.00,
+    status ENUM('pending', 'approved', 'suspended'),
+    verification_badge BOOLEAN DEFAULT FALSE,
+    total_sales DECIMAL(15,2) DEFAULT 0,
+    rating DECIMAL(3,2) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Product Categories
+CREATE TABLE categories (
+    id UUID PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) UNIQUE,
+    parent_id UUID REFERENCES categories(id),
+    image TEXT,
+    description TEXT,
+    display_order INTEGER,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- Products
+CREATE TABLE products (
+    id UUID PRIMARY KEY,
+    vendor_id UUID REFERENCES vendors(id),
+    category_id UUID REFERENCES categories(id),
+    name VARCHAR(500) NOT NULL,
+    slug VARCHAR(500) UNIQUE,
+    description TEXT,
+    ingredients TEXT,
+    how_to_use TEXT,
+    base_price DECIMAL(10,2) NOT NULL,
+    discount_percentage DECIMAL(5,2) DEFAULT 0,
+    sku VARCHAR(100) UNIQUE,
+    barcode VARCHAR(100),
+    stock_quantity INTEGER DEFAULT 0,
+    low_stock_threshold INTEGER DEFAULT 10,
+    weight DECIMAL(8,2),
+    status ENUM('draft', 'active', 'out_of_stock', 'discontinued'),
+    featured BOOLEAN DEFAULT FALSE,
+    rating DECIMAL(3,2) DEFAULT 0,
+    review_count INTEGER DEFAULT 0,
+    view_count INTEGER DEFAULT 0,
+    sales_count INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Product Variants (for shades, sizes)
+CREATE TABLE product_variants (
+    id UUID PRIMARY KEY,
+    product_id UUID REFERENCES products(id),
+    variant_name VARCHAR(255),
+    sku VARCHAR(100) UNIQUE,
+    price DECIMAL(10,2),
+    stock_quantity INTEGER,
+    attributes JSONB,
+    image TEXT
+);
+
+-- Product Images
+CREATE TABLE product_images (
+    id UUID PRIMARY KEY,
+    product_id UUID REFERENCES products(id),
+    image_url TEXT NOT NULL,
+    display_order INTEGER,
+    is_primary BOOLEAN DEFAULT FALSE
+);
+
+-- Cart
+CREATE TABLE cart_items (
+    id UUID PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    product_id UUID REFERENCES products(id),
+    variant_id UUID REFERENCES product_variants(id),
+    quantity INTEGER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Orders
+CREATE TABLE orders (
+    id UUID PRIMARY KEY,
+    order_number VARCHAR(50) UNIQUE NOT NULL,
+    user_id UUID REFERENCES users(id),
+    subtotal DECIMAL(10,2),
+    tax DECIMAL(10,2),
+    shipping_cost DECIMAL(10,2),
+    discount DECIMAL(10,2),
+    total_amount DECIMAL(10,2),
+    status ENUM('pending', 'processing', 'shipped', 'delivered', 'cancelled', 'refunded'),
+    payment_status ENUM('pending', 'paid', 'failed', 'refunded'),
+    payment_method VARCHAR(50),
+    payment_id VARCHAR(255),
+    shipping_address JSONB,
+    billing_address JSONB,
+    tracking_number VARCHAR(100),
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Order Items
+CREATE TABLE order_items (
+    id UUID PRIMARY KEY,
+    order_id UUID REFERENCES orders(id),
+    product_id UUID REFERENCES products(id),
+    variant_id UUID REFERENCES product_variants(id),
+    vendor_id UUID REFERENCES vendors(id),
+    quantity INTEGER NOT NULL,
+    unit_price DECIMAL(10,2),
+    total_price DECIMAL(10,2),
+    commission_amount DECIMAL(10,2),
+    status ENUM('pending', 'processing', 'shipped', 'delivered', 'cancelled')
+);
+
+-- Reviews & Ratings
+CREATE TABLE reviews (
+    id UUID PRIMARY KEY,
+    product_id UUID REFERENCES products(id),
+    user_id UUID REFERENCES users(id),
+    order_id UUID REFERENCES orders(id),
+    rating INTEGER CHECK (rating BETWEEN 1 AND 5),
+    title VARCHAR(255),
+    comment TEXT,
+    images JSONB,
+    verified_purchase BOOLEAN DEFAULT FALSE,
+    helpful_count INTEGER DEFAULT 0,
+    status ENUM('pending', 'approved', 'rejected'),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Wishlists
+CREATE TABLE wishlist_items (
+    id UUID PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    product_id UUID REFERENCES products(id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, product_id)
+);
+
+-- Addresses
+CREATE TABLE addresses (
+    id UUID PRIMARY KEY,
+    user_id UUID REFERENCES users(id),
+    address_type ENUM('shipping', 'billing', 'both'),
+    full_name VARCHAR(255),
+    phone VARCHAR(20),
+    address_line1 VARCHAR(500),
+    address_line2 VARCHAR(500),
+    city VARCHAR(100),
+    state VARCHAR(100),
+    postal_code VARCHAR(20),
+    country VARCHAR(100),
+    is_default BOOLEAN DEFAULT FALSE
+);
+
+-- Coupons
+CREATE TABLE coupons (
+    id UUID PRIMARY KEY,
+    code VARCHAR(50) UNIQUE NOT NULL,
+    description TEXT,
+    discount_type ENUM('percentage', 'fixed'),
+    discount_value DECIMAL(10,2),
+    min_purchase DECIMAL(10,2),
+    max_discount DECIMAL(10,2),
+    usage_limit INTEGER,
+    used_count INTEGER DEFAULT 0,
+    valid_from TIMESTAMP,
+    valid_until TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- Additional tables: notifications, search_history, product_views, etc.
+```
+
+### API ENDPOINTS STRUCTURE
+
+#### Authentication APIs:
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/logout
+- POST /api/auth/refresh-token
+- POST /api/auth/forgot-password
+- POST /api/auth/reset-password
+- POST /api/auth/verify-email
+- POST /api/auth/social-login
+
+#### User APIs:
+- GET /api/users/profile
+- PUT /api/users/profile
+- GET /api/users/orders
+- GET /api/users/wishlist
+- POST /api/users/addresses
+- PUT /api/users/addresses/:id
+- DELETE /api/users/addresses/:id
+
+#### Product APIs:
+- GET /api/products
+- GET /api/products/:id
+- GET /api/products/search
+- GET /api/products/featured
+- GET /api/products/best-sellers
+- GET /api/products/new-arrivals
+- GET /api/products/:id/reviews
+- POST /api/products/:id/reviews
+- GET /api/categories
+- GET /api/categories/:id/products
+
+#### Vendor APIs:
+- GET /api/vendors
+- GET /api/vendors/:id
+- GET /api/vendors/:id/products
+- POST /api/vendors/register
+- GET /api/vendors/dashboard (auth)
+- POST /api/vendors/products (auth)
+- PUT /api/vendors/products/:id (auth)
+
+#### Cart APIs:
+- GET /api/cart
+- POST /api/cart/items
+- PUT /api/cart/items/:id
+- DELETE /api/cart/items/:id
+- DELETE /api/cart/clear
+
+#### Order APIs:
+- POST /api/orders
+- GET /api/orders
+- GET /api/orders/:id
+- PUT /api/orders/:id/cancel
+- POST /api/orders/:id/return
+- GET /api/orders/:id/track
+
+#### Payment APIs:
+- POST /api/payments/create-intent
+- POST /api/payments/confirm
+- POST /api/payments/webhook
+- GET /api/payments/methods
+
+#### Admin APIs:
+- GET /api/admin/dashboard
+- GET /api/admin/users
+- PUT /api/admin/users/:id/status
+- GET /api/admin/vendors
+- PUT /api/admin/vendors/:id/approve
+- GET /api/admin/orders
+- PUT /api/admin/orders/:id/status
+- GET /api/admin/analytics
+- POST /api/admin/products/bulk-import
+
+### MOBILE APP ARCHITECTURE
+
+#### Screens Structure:
+1. **Auth Flow**:
+   - Splash Screen
+   - Onboarding (3-4 slides)
+   - Login Screen
+   - Register Screen
+   - Forgot Password
+
+2. **Main App (Bottom Tab Navigation)**:
+   - Home Tab
+   - Categories/Shop Tab
+   - Cart Tab
+   - Profile Tab
+
+3. **Home Screen Components**:
+   - Search bar
+   - Promotional banners (carousel)
+   - Category chips (horizontal scroll)
+   - Featured products grid
+   - Brand spotlight
+   - Flash deals section
+   - New arrivals
+   - Best sellers
+
+4. **Product Screens**:
+   - Product List (with filters/sort)
+   - Product Detail (image gallery, variants, reviews)
+   - Reviews List
+   - Brand Store
+
+5. **Cart & Checkout**:
+   - Cart Screen
+   - Checkout Flow (multi-step)
+   - Address Selection/Add
+   - Payment Method Selection
+   - Order Confirmation
+
+6. **Profile Screens**:
+   - Profile View/Edit
+   - Order History
+   - Order Detail/Tracking
+   - Wishlist
+   - Addresses
+   - Notifications
+   - Settings
+   - Help & Support
+
+### FRONTEND COMPONENTS (React/Next.js)
+
+Key Components to Build:
+- ProductCard
+- ProductGrid
+- ProductCarousel
+- CategoryCard
+- SearchBar with Autocomplete
+- FilterSidebar
+- SortDropdown
+- AddToCartButton
+- QuantitySelector
+- PriceDisplay
+- RatingStars
+- ReviewCard
+- ImageGallery with Zoom
+- VariantSelector (color swatches, size buttons)
+- BreadcrumbNavigation
+- MegaMenu (for categories)
+- UserDropdown
+- CartSidebar/Drawer
+- CheckoutStepper
+- AddressCard
+- PaymentMethodCard
+- OrderCard
+- TrackingTimeline
+- NotificationBell
+- WishlistButton
+- CompareButton
+- ShareButton
+- Newsletter Signup
+- Footer
+- MobileBottomNav
+
+### MOBILE FEATURES IMPLEMENTATION
+
+#### Native Features:
+```javascript
+// Push Notifications
+import PushNotification from 'react-native-push-notification';
+
+// Biometric Auth
+import ReactNativeBiometrics from 'react-native-biometrics';
+
+// Camera for AR Try-On
+import { Camera } from 'expo-camera';
+
+// Deep Linking
+Linking.addEventListener('url', handleDeepLink);
+
+// Share Functionality
+import Share from 'react-native-share';
+
+// Offline Storage
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// Image Picker
+import ImagePicker from 'react-native-image-crop-picker';
+```
+
+### ADMIN DASHBOARD MODULES
+
+1. **Dashboard Overview**:
+   - Sales metrics cards
+   - Revenue charts
+   - Order statistics
+   - Traffic analytics
+   - Top products/vendors
+
+2. **Order Management**:
+   - Order list with filters
+   - Order detail view
+   - Status update workflow
+   - Refund processing
+
+3. **Product Management**:
+   - Product list (with search/filter)
+   - Add/Edit product form
+   - Bulk import/export
+   - Inventory management
+   - Price management
+
+4. **Vendor Management**:
+   - Vendor applications
+   - Vendor list
+   - Vendor approval workflow
+   - Commission settings
+   - Payout management
+
+5. **User Management**:
+   - Customer list
+   - User details
+   - Activity logs
+   - Loyalty points management
+
+6. **Marketing Tools**:
+   - Coupon management
+   - Banner management
+   - Email campaigns
+   - Flash sales setup
+
+7. **Settings**:
+   - General settings
+   - Payment gateway config
+   - Shipping methods
+   - Tax rules
+   - Email templates
+   - SEO settings
+
+### ADVANCED FEATURES
+
+#### Search Implementation (Elasticsearch):
+```javascript
+// Implement fuzzy search, autocomplete, faceted search
+const searchProducts = async (query, filters) => {
+  const response = await elasticClient.search({
+    index: 'products',
+    body: {
+      query: {
+        bool: {
+          must: [
+            { multi_match: { query, fields: ['name^3', 'description', 'brand'] }}
+          ],
+          filter: filters
+        }
+      },
+      aggs: {
+        brands: { terms: { field: 'brand' }},
+        categories: { terms: { field: 'category' }},
+        price_ranges: { range: { field: 'price', ranges: [...] }}
+      }
+    }
+  });
+};
+```
+
+#### Recommendation Engine:
+- Collaborative filtering
+- Content-based filtering
+- Popular products algorithm
+- "Customers also bought" feature
+- Personalized homepage
+
+#### Real-time Features (Socket.io):
+- Live order tracking
+- Real-time inventory updates
+- Live chat support
+- Stock alerts
+
+#### Image Processing:
+- Automatic image optimization
+- Multiple size generation (thumbnails, medium, large)
+- WebP conversion
+- Lazy loading implementation
+
+### SECURITY IMPLEMENTATION
+
+```javascript
+// Rate limiting
+import rateLimit from 'express-rate-limit';
+
+// Input sanitization
+import mongoSanitize from 'express-mongo-sanitize';
+import xss from 'xss-clean';
+
+// CORS configuration
+import cors from 'cors';
+
+// Helmet for security headers
+import helmet from 'helmet';
+
+// JWT with refresh tokens
+// Password hashing with bcrypt
+// CSRF protection
+// SQL injection prevention (parameterized queries)
+```
+
+### TESTING STRATEGY
+
+- Unit tests (Jest)
+- Integration tests (Supertest)
+- E2E tests (Cypress/Playwright)
+- Load testing (Apache JMeter/k6)
+- Mobile testing (Detox)
+
+### DEPLOYMENT CHECKLIST
+
+1. Environment setup (dev, staging, prod)
+2. Database migrations
+3. Redis setup for caching
+4. Elasticsearch cluster setup
+5. S3/CDN configuration
+6. Payment gateway (test & live keys)
+7. Email service configuration
+8. SMS service setup
+9. SSL certificates
+10. Domain configuration
+11. CI/CD pipeline setup
+12. Monitoring and logging
+13. Backup strategy
+14. Load balancer configuration
+15. Mobile app builds (iOS TestFlight, Android Beta)
+16. App Store/Play Store submissions
+
+### PERFORMANCE OPTIMIZATION
+
+- Database indexing strategy
+- Query optimization
+- API response caching (Redis)
+- Static asset CDN
+- Image lazy loading
+- Code splitting (Next.js automatic)
+- Server-side rendering for SEO
+- Pagination for large datasets
+- Debouncing search inputs
+- Infinite scroll implementation
+- Service worker for PWA
+
+### MAINTENANCE & MONITORING
+
+- Error tracking (Sentry)
+- Performance monitoring (New Relic)
+- Uptime monitoring (UptimeRobot)
+- Log aggregation (ELK stack)
+- Analytics (Google Analytics, Mixpanel)
+- A/B testing setup
+- Automated backups
+- Security audits
+- Dependency updates
+
+Generate complete source code with all features implemented, fully documented, production-ready, and scalable to handle 100,000+ concurrent users.
+```
+
+---
+
+## Implementation Notes
+
+### For Prompt A (No-Code):
+**Best Platform Choices**:
+1. **WooCommerce + Dokan** (Most flexible, open-source)
+2. **Shopify + Multi-Vendor Apps** (Easiest, hosted)
+3. **Medusa.js** (Modern, developer-friendly)
+
+**Mobile App Builder**:
+- **FlutterFlow** (Best for WooCommerce/custom API)
+- **Shopify Mobile App Builder** (For Shopify)
+- **AppMySite** (WordPress/WooCommerce to app)
+
+**Estimated Timeline**: 4-8 weeks
+**Cost**: $2,000-$10,000 (plugins, themes, hosting)
+
+### For Prompt B (Custom Development):
+**Recommended Stack**:
+- Backend: Node.js + Express + PostgreSQL
+- Frontend: Next.js 14 + TypeScript + Tailwind
+- Mobile: React Native (Expo)
+- Hosting: AWS or Vercel (frontend) + Railway/Render (backend)
+
+**Estimated Timeline**: 4-6 months (full team)
+**Cost**: $50,000-$150,000 (development)
+**Team Required**: 
+- 2 Backend Developers
+- 2 Frontend Developers  
+- 2 Mobile Developers
+- 1 UI/UX Designer
+- 1 DevOps Engineer
+- 1 QA Engineer
+- 1 Project Manager
+
+---
+
+## Quick Start Guide
+
+### Option A - Start with WooCommerce:
+1. Get hosting (SiteGround, Bluehost, or WP Engine)
+2. Install WordPress
+3. Install WooCommerce plugin
+4. Install Dokan Multivendor plugin
+5. Choose a cosmetics theme (Cosmetics Pro, BeautyStore, Cosmetsy)
+6. Configure payment gateways
+7. Use FlutterFlow to build mobile app connected to WooCommerce API
+8. Launch!
+
+### Option B - Custom Development:
+1. Clone starter template (create-next-app, express-generator)
+2. Set up database (PostgreSQL on Railway)
+3. Implement authentication system
+4. Build product catalog
+5. Implement cart & checkout
+6. Build admin dashboard
+7. Develop React Native mobile apps
+8. Deploy to AWS/Vercel
+9. Submit apps to stores
+10. Launch!
+
+---
+
+**Choose Prompt A if**: You need quick launch, limited budget, and are comfortable with platform limitations.
+
+**Choose Prompt B if**: You need full customization, plan to scale significantly, and have development resources.
