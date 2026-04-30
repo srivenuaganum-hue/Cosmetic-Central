@@ -4,7 +4,7 @@ import passport from "passport";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 import { storage, type ProductFilters } from "./storage";
-import { setupAuth, requireAuth, hashPassword } from "./auth";
+import { setupAuth, requireAuth, requireAdmin, hashPassword } from "./auth";
 import {
   insertUserSchema,
   insertCartItemSchema,
@@ -12,6 +12,8 @@ import {
   insertOrderSchema,
   insertOrderItemSchema,
   insertReviewSchema,
+  insertProductSchema,
+  insertCouponSchema,
 } from "@shared/schema";
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
@@ -320,6 +322,83 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         vendors: allVendors.filter(v => v.brandName.toLowerCase().includes(lower)).slice(0, 4),
       });
     } catch (e) { next(e); }
+  });
+
+  // ---------- Admin ----------
+  app.get("/api/admin/stats", requireAdmin, async (_req, res, next) => {
+    try { res.json(await storage.getAdminStats()); } catch (e) { next(e); }
+  });
+
+  app.get("/api/admin/orders", requireAdmin, async (_req, res, next) => {
+    try { res.json(await storage.listAllOrders()); } catch (e) { next(e); }
+  });
+
+  app.patch("/api/admin/orders/:id", requireAdmin, async (req, res, next) => {
+    try {
+      const { status, trackingNumber } = z.object({
+        status: z.enum(["processing", "shipped", "delivered", "cancelled"]),
+        trackingNumber: z.string().nullable().optional(),
+      }).parse(req.body);
+      const u = await storage.updateOrderStatus(req.params.id, status, trackingNumber);
+      if (!u) return res.status(404).json({ message: "Not found" });
+      res.json(u);
+    } catch (e: any) {
+      if (e.name === "ZodError") return res.status(400).json({ message: fromZodError(e).message });
+      next(e);
+    }
+  });
+
+  app.get("/api/admin/users", requireAdmin, async (_req, res, next) => {
+    try { res.json(await storage.listAllUsers()); } catch (e) { next(e); }
+  });
+
+  app.patch("/api/admin/products/:id", requireAdmin, async (req, res, next) => {
+    try {
+      const data = insertProductSchema.partial().parse(req.body);
+      const u = await storage.updateProduct(req.params.id, data);
+      if (!u) return res.status(404).json({ message: "Not found" });
+      res.json(u);
+    } catch (e: any) {
+      if (e.name === "ZodError") return res.status(400).json({ message: fromZodError(e).message });
+      next(e);
+    }
+  });
+
+  app.delete("/api/admin/products/:id", requireAdmin, async (req, res, next) => {
+    try { await storage.deleteProduct(req.params.id); res.json({ ok: true }); } catch (e) { next(e); }
+  });
+
+  app.get("/api/admin/coupons", requireAdmin, async (_req, res, next) => {
+    try { res.json(await storage.listAllCoupons()); } catch (e) { next(e); }
+  });
+
+  app.post("/api/admin/coupons", requireAdmin, async (req, res, next) => {
+    try {
+      const data = insertCouponSchema.parse({
+        ...req.body,
+        validUntil: new Date(req.body.validUntil),
+        code: String(req.body.code || "").toUpperCase(),
+      });
+      res.status(201).json(await storage.createCoupon(data));
+    } catch (e: any) {
+      if (e.name === "ZodError") return res.status(400).json({ message: fromZodError(e).message });
+      next(e);
+    }
+  });
+
+  app.patch("/api/admin/coupons/:id", requireAdmin, async (req, res, next) => {
+    try {
+      const body = { ...req.body };
+      if (body.validUntil) body.validUntil = new Date(body.validUntil);
+      if (body.code) body.code = String(body.code).toUpperCase();
+      const u = await storage.updateCoupon(req.params.id, body);
+      if (!u) return res.status(404).json({ message: "Not found" });
+      res.json(u);
+    } catch (e) { next(e); }
+  });
+
+  app.delete("/api/admin/coupons/:id", requireAdmin, async (req, res, next) => {
+    try { await storage.deleteCoupon(req.params.id); res.json({ ok: true }); } catch (e) { next(e); }
   });
 
   return httpServer;

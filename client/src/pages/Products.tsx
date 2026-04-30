@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductGrid } from "@/components/ProductCard";
 import type { Category, Vendor, ProductWithDetails } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 const SKIN_TYPES = ["All", "Dry", "Oily", "Combination", "Sensitive", "Normal", "Acne-prone"];
 const CONCERNS = ["Anti-aging", "Acne", "Dark Spots", "Dryness", "Dullness", "Pores", "Sensitivity", "Damaged Hair"];
@@ -180,8 +181,12 @@ export default function Products() {
     </div>
   );
 
+  const pageTitle = vendor ? `${vendor.brandName} — Shop all products` : category ? `${category.name}` : initialSearch ? `Search: ${initialSearch}` : "All products";
+  const pageDesc = vendor ? `Shop ${vendor.brandName} at Cosmetic Center. ${vendor.description ?? ""}`.slice(0, 160) : category ? `Shop ${category.name} from the most-loved beauty brands.` : "Browse 6,000+ beauty products from indie & luxury brands.";
+
   return (
     <>
+      <SEO title={pageTitle} description={pageDesc} />
       {vendor && (
         <section className="relative h-64 md:h-80 overflow-hidden">
           <img src={vendor.bannerUrl} alt={vendor.brandName} className="w-full h-full object-cover" />

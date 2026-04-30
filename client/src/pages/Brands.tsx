@@ -2,12 +2,15 @@ import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Star, ShieldCheck } from "lucide-react";
 import type { Vendor } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 export default function Brands() {
   const { data: vendors = [] } = useQuery<Vendor[]>({ queryKey: ["/api/vendors"] });
 
   return (
     <div className="container mx-auto px-4 py-8">
+
+  <SEO title="All brands" description="Shop the most-loved indie and luxury beauty brands at Cosmetic Center." />
       <div className="text-center mb-12">
         <h1 className="font-serif text-3xl md:text-5xl font-bold mb-3">Our brands</h1>
         <p className="text-muted-foreground max-w-xl mx-auto">From cult-favorite indies to luxury houses, every brand is hand-picked by our beauty experts.</p>

@@ -25,15 +25,22 @@ client/src/
   index.css                 # Cosmetics theme tokens (HSL) + @import for Google Fonts FIRST
   hooks/use-auth.tsx        # AuthProvider, useAuth, login/register/logout mutations
   lib/{queryClient, format, utils}
-  components/{Header, Footer, ProductCard, ProductGrid, Layout}.tsx
+  components/{Header, Footer, ProductCard, ProductGrid, Layout, SEO,
+              ErrorBoundary, AdminLayout}.tsx
+  lib/card.ts                 # Luhn + card type/expiry/CVC validation
   pages/{Home, Products, ProductDetail, Cart, Checkout, Auth, Wishlist,
-         Brands, Advisor, Orders, OrderDetail, Account}.tsx
+         Brands, Advisor, Orders, OrderDetail, Account, not-found}.tsx
+  pages/admin/{AdminDashboard, AdminOrders, AdminProducts,
+               AdminUsers, AdminCoupons}.tsx
+client/public/{robots.txt, sitemap.xml}
 ```
 
 ## Key Routes (frontend)
 
-`/`, `/products`, `/category/:slug`, `/brand/:slug`, `/brands`, `/product/:slug`, `/cart`,
-`/checkout`, `/auth`, `/wishlist`, `/advisor`, `/orders`, `/orders/:id`, `/account`
+Storefront: `/`, `/products`, `/category/:slug`, `/brand/:slug`, `/brands`, `/product/:slug`,
+`/cart`, `/checkout`, `/auth`, `/wishlist`, `/advisor`, `/orders`, `/orders/:id`, `/account`
+
+Admin (role=admin only): `/admin`, `/admin/orders`, `/admin/products`, `/admin/users`, `/admin/coupons`
 
 ## Key API Endpoints
 
@@ -50,6 +57,9 @@ client/src/
 - AI Beauty Advisor: `POST /api/advisor/recommend` (rule-based: skinType + concerns + budget)
 - Search: `GET /api/search/suggest?q=`
 - Addresses: `GET/POST/PATCH/DELETE /api/addresses`
+- Admin (require role=admin): `GET /api/admin/{stats,orders,users,coupons}`,
+  `PATCH /api/admin/orders/:id`, `PATCH/DELETE /api/admin/products/:id`,
+  `POST /api/admin/coupons`, `PATCH/DELETE /api/admin/coupons/:id`
 
 ## Data Model Highlights
 
@@ -74,6 +84,18 @@ client/src/
 - DB sync: `npm run db:push --force` (never edit migrations by hand)
 - Re-seed: `npx tsx script/seed.ts` (clears + reseeds)
 - Required env: `DATABASE_URL` (auto-provisioned), `SESSION_SECRET`
+
+## Polish & Production Readiness
+
+- **SEO**: `<SEO>` component injects per-page title/description/OG/Twitter/canonical;
+  default tags + `theme-color` in `client/index.html`; `robots.txt` + `sitemap.xml` served from `/public`
+- **Errors**: `<ErrorBoundary>` wraps the app and shows a themed fallback (with reload).
+  Themed `not-found.tsx` for unmatched routes
+- **Checkout**: real Luhn validation, expiry & CVC checks, card-type detection (Visa/Mastercard/Amex/Discover),
+  formatted/masked input, `autoComplete` hints. Demo only — no real charge
+- **Admin dashboard**: revenue/orders/customers stats, orders by status, top products, recent orders,
+  full CRUD on orders (status + tracking), products (price/stock/discount/badges), coupons (create/edit/delete),
+  read-only customer list. Sidebar layout outside storefront chrome with role guard via `<Redirect>`
 
 ## Conventions
 

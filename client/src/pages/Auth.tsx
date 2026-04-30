@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/use-auth";
+import { SEO } from "@/components/SEO";
 
 export default function Auth() {
   const { user, login, register } = useAuth();
@@ -41,6 +42,8 @@ export default function Auth() {
 
   return (
     <div className="min-h-[calc(100vh-200px)] grid md:grid-cols-2">
+
+  <SEO title="Sign in" description="Sign in to your Cosmetic Center account or create one to start shopping." />
       <div className="hidden md:block relative bg-gradient-to-br from-primary to-accent">
         <img src="https://images.unsplash.com/photo-1522335789203-aaa2f6e3ec53?w=1200" alt="" className="w-full h-full object-cover mix-blend-overlay opacity-50" />
         <div className="absolute inset-0 flex items-center justify-center p-12 text-primary-foreground">

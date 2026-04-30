@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Check, CreditCard, Lock, Truck } from "lucide-react";
+import { Check, CreditCard, Lock, Truck, AlertCircle } from "lucide-react";
+import { SiVisa, SiMastercard, SiAmericanexpress, SiDiscover } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent } from "@/components/ui/card";
+import { SEO } from "@/components/SEO";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { formatPrice, calcDiscountedPrice } from "@/lib/format";
+import { detectCardType, formatCardNumber, formatExpiry, isValidLuhn, isValidExpiry, isValidCvc } from "@/lib/card";
 import type { CartItemWithProduct, Address, Order } from "@shared/schema";
 
 export default function Checkout() {
@@ -25,9 +28,11 @@ export default function Checkout() {
 
   const [step, setStep] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState("card");
+  const [cardName, setCardName] = useState("");
   const [cardNumber, setCardNumber] = useState("4242 4242 4242 4242");
   const [cardExp, setCardExp] = useState("12/28");
   const [cardCvc, setCardCvc] = useState("123");
+  const [cardErrors, setCardErrors] = useState<{ number?: string; exp?: string; cvc?: string }>({});
 
   const [address, setAddress] = useState({
     fullName: user?.fullName ?? "",
@@ -78,8 +83,21 @@ export default function Checkout() {
   const tax = subtotal * 0.08;
   const total = subtotal + shipping + tax - discountAmount;
 
+  const cardType = detectCardType(cardNumber);
+  const validateCard = () => {
+    const errs: typeof cardErrors = {};
+    if (paymentMethod === "card") {
+      if (!isValidLuhn(cardNumber)) errs.number = "Card number doesn't look right";
+      if (!isValidExpiry(cardExp)) errs.exp = "Invalid or expired";
+      if (!isValidCvc(cardCvc, cardType)) errs.cvc = cardType === "amex" ? "4 digits required" : "3 digits required";
+    }
+    setCardErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
   const placeOrder = useMutation({
     mutationFn: async () => {
+      if (!validateCard()) throw new Error("Please fix the card details and try again");
       const orderItems = items.map((item) => {
         const base = parseFloat(item.product.basePrice);
         const adj = item.variant ? parseFloat(item.variant.priceAdjustment) : 0;
@@ -144,6 +162,7 @@ export default function Checkout() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <SEO title="Checkout" description="Complete your order securely on Cosmetic Center." />
       <h1 className="font-serif text-3xl md:text-4xl font-bold mb-8">Checkout</h1>
 
       <div className="grid lg:grid-cols-[1fr,400px] gap-8">
@@ -241,20 +260,66 @@ export default function Checkout() {
                   {paymentMethod === "card" && (
                     <div className="space-y-3 bg-muted/40 rounded-lg p-4">
                       <div>
+                        <Label>Name on card</Label>
+                        <Input
+                          value={cardName}
+                          onChange={(e) => setCardName(e.target.value)}
+                          placeholder="As shown on card"
+                          autoComplete="cc-name"
+                          data-testid="input-card-name"
+                        />
+                      </div>
+                      <div>
                         <Label>Card number</Label>
-                        <Input value={cardNumber} onChange={(e) => setCardNumber(e.target.value)} data-testid="input-card-number" />
+                        <div className="relative">
+                          <Input
+                            value={cardNumber}
+                            onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
+                            inputMode="numeric"
+                            autoComplete="cc-number"
+                            placeholder="1234 5678 9012 3456"
+                            className={`pr-12 ${cardErrors.number ? "border-destructive" : ""}`}
+                            data-testid="input-card-number"
+                          />
+                          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" data-testid="icon-card-type">
+                            {cardType === "visa" && <SiVisa className="w-7 h-7 text-[#1A1F71]" />}
+                            {cardType === "mastercard" && <SiMastercard className="w-7 h-7 text-[#EB001B]" />}
+                            {cardType === "amex" && <SiAmericanexpress className="w-7 h-7 text-[#2E77BB]" />}
+                            {cardType === "discover" && <SiDiscover className="w-7 h-7 text-[#FF6000]" />}
+                            {cardType === "unknown" && <CreditCard className="w-5 h-5" />}
+                          </div>
+                        </div>
+                        {cardErrors.number && <p className="text-xs text-destructive flex items-center gap-1 mt-1"><AlertCircle className="w-3 h-3" /> {cardErrors.number}</p>}
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <Label>Expiry</Label>
-                          <Input value={cardExp} onChange={(e) => setCardExp(e.target.value)} data-testid="input-card-exp" />
+                          <Label>Expiry (MM/YY)</Label>
+                          <Input
+                            value={cardExp}
+                            onChange={(e) => setCardExp(formatExpiry(e.target.value))}
+                            inputMode="numeric"
+                            autoComplete="cc-exp"
+                            placeholder="MM/YY"
+                            className={cardErrors.exp ? "border-destructive" : ""}
+                            data-testid="input-card-exp"
+                          />
+                          {cardErrors.exp && <p className="text-xs text-destructive mt-1">{cardErrors.exp}</p>}
                         </div>
                         <div>
                           <Label>CVC</Label>
-                          <Input value={cardCvc} onChange={(e) => setCardCvc(e.target.value)} data-testid="input-card-cvc" />
+                          <Input
+                            value={cardCvc}
+                            onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, "").slice(0, cardType === "amex" ? 4 : 3))}
+                            inputMode="numeric"
+                            autoComplete="cc-csc"
+                            placeholder={cardType === "amex" ? "4 digits" : "3 digits"}
+                            className={cardErrors.cvc ? "border-destructive" : ""}
+                            data-testid="input-card-cvc"
+                          />
+                          {cardErrors.cvc && <p className="text-xs text-destructive mt-1">{cardErrors.cvc}</p>}
                         </div>
                       </div>
-                      <p className="text-xs text-muted-foreground flex items-center gap-1"><Lock className="w-3 h-3" /> This is a demo. No real charge will be made.</p>
+                      <p className="text-xs text-muted-foreground flex items-center gap-1"><Lock className="w-3 h-3" /> Demo checkout — no real charge is made. Use test card 4242 4242 4242 4242.</p>
                     </div>
                   )}
 

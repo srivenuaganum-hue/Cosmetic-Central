@@ -434,6 +434,110 @@ export class DatabaseStorage implements IStorage {
     const [c] = await db.select().from(coupons).where(eq(coupons.code, code.toUpperCase()));
     return c;
   }
+
+  // ===== Admin =====
+
+  async listAllOrders(): Promise<(OrderWithItems & { user: { id: string; username: string; email: string; fullName: string } })[]> {
+    const rows = await db.query.orders.findMany({
+      with: {
+        items: true,
+        user: { columns: { id: true, username: true, email: true, fullName: true } },
+      },
+      orderBy: desc(orders.createdAt),
+    });
+    return rows as any;
+  }
+
+  async updateOrderStatus(orderId: string, status: string, trackingNumber?: string | null): Promise<Order | undefined> {
+    const updates: Partial<Order> = { status };
+    if (trackingNumber !== undefined) updates.trackingNumber = trackingNumber;
+    const [u] = await db.update(orders).set(updates).where(eq(orders.id, orderId)).returning();
+    return u;
+  }
+
+  async listAllUsers(): Promise<Omit<User, "password">[]> {
+    const rows = await db.select({
+      id: users.id,
+      username: users.username,
+      email: users.email,
+      fullName: users.fullName,
+      role: users.role,
+      loyaltyPoints: users.loyaltyPoints,
+      createdAt: users.createdAt,
+    }).from(users).orderBy(desc(users.createdAt));
+    return rows;
+  }
+
+  async updateProduct(id: string, updates: Partial<InsertProduct>): Promise<Product | undefined> {
+    const [u] = await db.update(products).set(updates).where(eq(products.id, id)).returning();
+    return u;
+  }
+
+  async deleteProduct(id: string): Promise<void> {
+    await db.delete(products).where(eq(products.id, id));
+  }
+
+  async listAllCoupons(): Promise<Coupon[]> {
+    return await db.select().from(coupons).orderBy(desc(coupons.validUntil));
+  }
+
+  async createCoupon(data: any): Promise<Coupon> {
+    const [c] = await db.insert(coupons).values(data).returning();
+    return c;
+  }
+
+  async updateCoupon(id: string, updates: any): Promise<Coupon | undefined> {
+    const [u] = await db.update(coupons).set(updates).where(eq(coupons.id, id)).returning();
+    return u;
+  }
+
+  async deleteCoupon(id: string): Promise<void> {
+    await db.delete(coupons).where(eq(coupons.id, id));
+  }
+
+  async getAdminStats(): Promise<{
+    totalRevenue: number;
+    totalOrders: number;
+    totalCustomers: number;
+    totalProducts: number;
+    ordersByStatus: { status: string; count: number }[];
+    recentOrders: (Order & { user: { fullName: string } })[];
+    topProducts: { id: string; name: string; salesCount: number; primaryImage: string }[];
+  }> {
+    const [allOrders, allUsers, allProducts, recent, top] = await Promise.all([
+      db.select({ total: orders.total, status: orders.status }).from(orders),
+      db.select({ count: users.id }).from(users).where(eq(users.role, "customer")),
+      db.select({ count: products.id }).from(products),
+      db.query.orders.findMany({
+        with: { user: { columns: { fullName: true } } },
+        orderBy: desc(orders.createdAt),
+        limit: 5,
+      }),
+      db.select({
+        id: products.id,
+        name: products.name,
+        salesCount: products.salesCount,
+        primaryImage: products.primaryImage,
+      }).from(products).orderBy(desc(products.salesCount)).limit(5),
+    ]);
+
+    const statusMap = new Map<string, number>();
+    let revenue = 0;
+    for (const o of allOrders) {
+      revenue += parseFloat(o.total);
+      statusMap.set(o.status, (statusMap.get(o.status) ?? 0) + 1);
+    }
+
+    return {
+      totalRevenue: revenue,
+      totalOrders: allOrders.length,
+      totalCustomers: allUsers.length,
+      totalProducts: allProducts.length,
+      ordersByStatus: Array.from(statusMap.entries()).map(([status, count]) => ({ status, count })),
+      recentOrders: recent as any,
+      topProducts: top,
+    };
+  }
 }
 
 export const storage = new DatabaseStorage();

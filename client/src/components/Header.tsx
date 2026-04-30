@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, ShoppingBag, Heart, User, Menu, X, LogOut, Sparkles, Package } from "lucide-react";
+import { Search, ShoppingBag, Heart, User, Menu, X, LogOut, Sparkles, Package, LayoutDashboard } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -108,6 +108,16 @@ export function Header() {
                   <Link href="/wishlist">
                     <DropdownMenuItem data-testid="menu-wishlist"><Heart className="w-4 h-4 mr-2" />Wishlist</DropdownMenuItem>
                   </Link>
+                  {user.role === "admin" && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <Link href="/admin">
+                        <DropdownMenuItem data-testid="menu-admin" className="text-primary">
+                          <LayoutDashboard className="w-4 h-4 mr-2" />Admin dashboard
+                        </DropdownMenuItem>
+                      </Link>
+                    </>
+                  )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => logout()} data-testid="menu-logout">
                     <LogOut className="w-4 h-4 mr-2" />Sign out
@@ -158,20 +168,25 @@ export function Header() {
                   </div>
                 </form>
                 <nav className="mt-6 space-y-1">
-                  <Link href="/products" onClick={() => setMobileOpen(false)}>
-                    <a className="block py-2 px-3 rounded-md hover-elevate font-medium">All Products</a>
+                  <Link href="/products" onClick={() => setMobileOpen(false)} className="block py-2 px-3 rounded-md hover-elevate font-medium">
+                    All Products
                   </Link>
                   {categories.map((c) => (
-                    <Link key={c.id} href={`/category/${c.slug}`} onClick={() => setMobileOpen(false)}>
-                      <a className="block py-2 px-3 rounded-md hover-elevate" data-testid={`link-mobile-cat-${c.slug}`}>{c.name}</a>
+                    <Link key={c.id} href={`/category/${c.slug}`} onClick={() => setMobileOpen(false)} className="block py-2 px-3 rounded-md hover-elevate" data-testid={`link-mobile-cat-${c.slug}`}>
+                      {c.name}
                     </Link>
                   ))}
-                  <Link href="/brands" onClick={() => setMobileOpen(false)}>
-                    <a className="block py-2 px-3 rounded-md hover-elevate font-medium">Brands</a>
+                  <Link href="/brands" onClick={() => setMobileOpen(false)} className="block py-2 px-3 rounded-md hover-elevate font-medium">
+                    Brands
                   </Link>
-                  <Link href="/advisor" onClick={() => setMobileOpen(false)}>
-                    <a className="block py-2 px-3 rounded-md hover-elevate font-medium text-primary">AI Beauty Advisor</a>
+                  <Link href="/advisor" onClick={() => setMobileOpen(false)} className="block py-2 px-3 rounded-md hover-elevate font-medium text-primary">
+                    AI Beauty Advisor
                   </Link>
+                  {user?.role === "admin" && (
+                    <Link href="/admin" onClick={() => setMobileOpen(false)} className="block py-2 px-3 rounded-md hover-elevate font-medium text-primary border-t border-border mt-2 pt-3" data-testid="link-mobile-admin">
+                      Admin dashboard
+                    </Link>
+                  )}
                 </nav>
               </SheetContent>
             </Sheet>

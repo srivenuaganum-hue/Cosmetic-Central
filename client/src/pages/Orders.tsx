@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { formatPrice, formatDate } from "@/lib/format";
 import type { OrderWithItems } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 const statusColors: Record<string, string> = {
   processing: "bg-accent text-accent-foreground",
@@ -25,6 +26,8 @@ export default function Orders() {
   if (!user) {
     return (
       <div className="container mx-auto px-4 py-20 text-center max-w-md">
+
+  <SEO title="My orders" description="Track and manage your Cosmetic Center orders." />
         <Package className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
         <h1 className="font-serif text-2xl font-bold mb-2">View your orders</h1>
         <p className="text-muted-foreground mb-6">Sign in to track and manage your orders.</p>

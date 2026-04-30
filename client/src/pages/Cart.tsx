@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { formatPrice, calcDiscountedPrice } from "@/lib/format";
 import type { CartItemWithProduct, Coupon } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 export default function Cart() {
   const { user } = useAuth();
@@ -70,6 +71,8 @@ export default function Cart() {
   if (!user) {
     return (
       <div className="container mx-auto px-4 py-20 text-center max-w-md">
+
+  <SEO title="Your cart" description="Review your beauty picks before checkout." />
         <ShoppingBag className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
         <h1 className="font-serif text-2xl font-bold mb-2">Your bag is empty</h1>
         <p className="text-muted-foreground mb-6">Sign in to view your saved items and continue shopping.</p>

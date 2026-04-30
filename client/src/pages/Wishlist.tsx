@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ProductGrid } from "@/components/ProductCard";
 import { useAuth } from "@/hooks/use-auth";
 import type { WishlistItemWithProduct, ProductWithDetails } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 export default function Wishlist() {
   const { user } = useAuth();
@@ -16,6 +17,8 @@ export default function Wishlist() {
   if (!user) {
     return (
       <div className="container mx-auto px-4 py-20 text-center max-w-md">
+
+  <SEO title="Wishlist" description="Your saved beauty favorites." />
         <Heart className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
         <h1 className="font-serif text-2xl font-bold mb-2">Save your favorites</h1>
         <p className="text-muted-foreground mb-6">Sign in to view your wishlist and save products you love.</p>

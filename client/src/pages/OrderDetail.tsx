@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/hooks/use-auth";
 import { formatPrice, formatDate } from "@/lib/format";
 import type { OrderWithItems } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 const STATUS_STEPS = [
   { key: "processing", label: "Processing", icon: Package },
@@ -36,6 +37,7 @@ export default function OrderDetail() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <SEO title={isConfirmed ? "Order confirmed" : `Order ${order.orderNumber}`} description="Track your order status and details." />
       {isConfirmed && (
         <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 mb-8 text-center">
           <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-3" />

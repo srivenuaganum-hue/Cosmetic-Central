@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ProductGrid } from "@/components/ProductCard";
 import { apiRequest } from "@/lib/queryClient";
 import type { ProductWithDetails } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 const SKIN_TYPES = ["Dry", "Oily", "Combination", "Sensitive", "Normal"];
 const CONCERNS = ["Anti-aging", "Acne", "Dark Spots", "Dryness", "Dullness", "Pores"];
@@ -50,6 +51,8 @@ export default function Advisor() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
+
+  <SEO title="AI Beauty Advisor" description="Personalized beauty recommendations based on your skin and goals." />
       <div className="text-center mb-10">
         <Badge variant="outline" className="mb-3"><Sparkles className="w-3 h-3 mr-1" /> AI Powered</Badge>
         <h1 className="font-serif text-3xl md:text-5xl font-bold mb-3">Your beauty advisor</h1>

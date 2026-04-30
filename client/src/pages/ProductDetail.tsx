@@ -15,6 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { formatPrice, calcDiscountedPrice, formatDate } from "@/lib/format";
+import { SEO } from "@/components/SEO";
 import type { ProductWithDetails, ReviewWithUser, WishlistItemWithProduct, ProductVariant } from "@shared/schema";
 
 export default function ProductDetail() {
@@ -140,8 +141,16 @@ export default function ProductDetail() {
     count: reviews.filter((rev) => rev.rating === r).length,
   }));
 
+  const seoDesc = (product.shortDescription || product.description || `${product.vendor.brandName} • ${product.category.name}`).slice(0, 160);
+
   return (
     <div className="container mx-auto px-4 py-8">
+      <SEO
+        title={`${product.name} — ${product.vendor.brandName}`}
+        description={seoDesc}
+        image={product.primaryImage}
+        type="product"
+      />
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
         <Link href="/" className="hover:text-foreground">Home</Link>

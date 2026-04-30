@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles, Truck, ShieldCheck, RotateCcw } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductGrid } from "@/components/ProductCard";
+import { SEO } from "@/components/SEO";
 import type { Category, Vendor, ProductWithDetails } from "@shared/schema";
 
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
 
   return (
     <>
+      <SEO title="Cosmetic Center — Beauty curated by experts" description="Discover 6,000+ products from the most-loved indie & luxury beauty brands. Personalized for your skin." />
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-secondary via-background to-secondary">
         <div className="container mx-auto px-4 py-12 md:py-20">

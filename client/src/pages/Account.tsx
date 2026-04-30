@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Address } from "@shared/schema";
+import { SEO } from "@/components/SEO";
 
 export default function Account() {
   const { user } = useAuth();
@@ -47,6 +48,8 @@ export default function Account() {
   if (!user) {
     return (
       <div className="container mx-auto px-4 py-20 text-center max-w-md">
+
+  <SEO title="My account" description="Manage your Cosmetic Center profile, addresses and preferences." />
         <h1 className="font-serif text-2xl font-bold mb-4">Sign in to view your account</h1>
         <Link href="/auth"><Button>Sign in</Button></Link>
       </div>
